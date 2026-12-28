@@ -154,6 +154,6 @@ resource "local_file" "config_files" {
 
   filename             = "${var.client_config_output_directory}/${each.key}"
   content              = each.value
-  file_permission      = "0660"
-  directory_permission = "0660"
+  file_permission      = "0770"
+  directory_permission = "0770"
 }
