@@ -31,7 +31,8 @@ provider "helm" {
 }
 
 module "kubernetes_networking" {
-  source = "git::https://github.com/ApolloByte-IT/terraform-proxmox-kubernetes-cluster.git//modules/networking?ref=v1.0.0"
+  source  = "apollobyte-it/kubernetes/proxmox//modules/networking"
+  version = "1.0.0"
 
   node_ips                   = module.kubernetes_cluster.node_ips
   talos_client_configuration = module.kubernetes_cluster.talos_client_configuration

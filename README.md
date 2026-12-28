@@ -33,7 +33,8 @@ provider "proxmox" {
 }
 
 module "kubernetes_cluster" {
-  source = "git::https://github.com/ApolloByte-IT/terraform-proxmox-kubernetes-cluster.git?ref=v1.0.0"
+  source  = "apollobyte-it/kubernetes/proxmox"
+  version = "1.0.0"
 
   shared_vm_config = {
     proxmox_pool = {
