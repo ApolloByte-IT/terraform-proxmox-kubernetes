@@ -111,7 +111,7 @@ module "kubernetes_cluster" {
 
 Set `deploy_network_stack = false` to create the cluster without Cilium, MetalLB and Traefik. The cluster has no CNI until you install one.
 
-Set `client_config_output_directory` to write the `kubectl` and `talosctl` config files to disk. They contain admin credentials, so don't commit them. The Terraform state also contains the cluster's private keys, so store it somewhere secure.
+Set `client_config_output_directory` to write the `kubectl` and `talosctl` config files to disk. See [Security considerations](#security-considerations) first.
 
 ## Known limitations
 
@@ -152,6 +152,18 @@ terraform test
 **Warning:** the integration tests create real VMs on your Proxmox host. Node names, datastores and IP addresses are set in the test files, so change them to suit your environment first. Never commit a real token.
 
 The files in `tests/talos_configs` contain placeholder secrets. They can't be used to build a cluster.
+
+***
+
+# Security considerations
+
+Review these before using the module for anything beyond a home lab:
+
+- **Terraform state contains secrets.** It holds the cluster's private keys, join tokens and admin credentials. Use an encrypted backend with restricted access, and never commit state files.
+- **Client config files contain admin credentials.** If you set `client_config_output_directory`, keep that directory out of version control.
+- **Pod Security admission is disabled.** The module removes the default Talos `PodSecurity` admission configuration, so privileged pods are not blocked. Add your own policy if you run untrusted workloads.
+- **The Traefik dashboard has no authentication.** It is served over plain HTTP on the `web` entry point for the host `traefik-web.lan`. Anyone who can reach the load balancer IP can view it, so don't expose that IP to the internet.
+- **Use a dedicated Proxmox API token.** Give it only the permissions it needs rather than using a `root@pam` token, and pass it in through a variable or environment variable.
 
 ***
 
