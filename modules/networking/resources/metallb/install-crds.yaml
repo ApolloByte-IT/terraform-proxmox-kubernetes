@@ -1,0 +1,35 @@
+---
+- name: Install MetalLB CRDs
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Create MetalLB IPAddressPool
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig | b64decode | from_yaml }}"
+        state: present
+        definition:
+          apiVersion: metallb.io/v1beta1
+          kind: IPAddressPool
+          metadata:
+            name: "{{ metallb_pool_name }}"
+            namespace: "{{ networking_namespace }}"
+          spec:
+            addresses:
+              - "{{ metallb_address_range }}"
+        wait: true
+
+    - name: Create MetalLB L2Advertisement
+      kubernetes.core.k8s:
+        kubeconfig: "{{ kubeconfig | b64decode | from_yaml }}"
+        state: present
+        definition:
+          apiVersion: metallb.io/v1beta1
+          kind: L2Advertisement
+          metadata:
+            name: "{{ metallb_pool_name }}-advertisement"
+            namespace: "{{ networking_namespace }}"
+          spec:
+            ipAddressPools:
+              - "{{ metallb_pool_name }}"
+        wait: true

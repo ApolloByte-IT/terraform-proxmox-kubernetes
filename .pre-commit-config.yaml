@@ -1,0 +1,20 @@
+repos:
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.108.1
+
+    hooks:
+      - id: terraform_fmt
+      - id: terraform_validate
+      - id: terraform_tflint
+      - id: terraform_checkov
+        args:
+        - --args=--config=__GIT_WORKING_DIR__/.checkov.yaml
+      - id: terraform_docs
+        always_run: true
+        pass_filenames: false
+        args:
+          - --hook-config=--add-to-existing-file=true
+          - --hook-config=--create-file-if-not-exist=true
+          - --args=--recursive
+          - --args=--recursive-exclude=example
+          - .

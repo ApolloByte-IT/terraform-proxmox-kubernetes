@@ -1,0 +1,14 @@
+framework:
+  - terraform
+
+directory:
+  - .
+
+compact: true
+
+quiet: false
+
+download-external-modules: false
+
+skip-check:
+  - CKV_TF_1

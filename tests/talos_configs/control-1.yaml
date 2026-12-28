@@ -1,0 +1,111 @@
+# Test fixture. All tokens, certificates and keys are placeholders.
+version: v1alpha1
+debug: false
+persist: true
+machine:
+  type: controlplane
+  token: aaaaaa.aaaaaaaaaaaaaaaa
+  ca:
+    crt: UExBQ0VIT0xERVIgQ0VSVElGSUNBVEU=
+    key: UExBQ0VIT0xERVIgS0VZ
+  certSANs: []
+  kubelet:
+    image: ghcr.io/siderolabs/kubelet:v1.31.2
+    defaultRuntimeSeccompProfileEnabled: true
+    disableManifestsDirectory: true
+  network:
+    hostname: talos-cp-01
+    interfaces:
+    - interface: eth0
+      addresses:
+      - 192.168.1.111/24
+      routes:
+      - network: 0.0.0.0/0
+        gateway: 192.168.1.1
+    nameservers:
+    - 192.168.1.1
+  install:
+    disk: /dev/sda
+    image: ghcr.io/siderolabs/installer:v1.8.3
+    wipe: false
+  registries: {}
+  features:
+    rbac: true
+    stableHostname: true
+    apidCheckExtKeyUsage: true
+    diskQuotaSupport: true
+    kubePrism:
+      enabled: true
+      port: 7445
+    hostDNS:
+      enabled: true
+      forwardKubeDNSToHost: true
+  nodeLabels:
+    node.kubernetes.io/exclude-from-external-load-balancers: ''
+cluster:
+  id: UExBQ0VIT0xERVItTk9ULUEtUkVBTC1TRUNSRVQtMDA=
+  secret: UExBQ0VIT0xERVItTk9ULUEtUkVBTC1TRUNSRVQtMDA=
+  controlPlane:
+    endpoint: https://192.168.1.111:6443
+  clusterName: homelab
+  network:
+    dnsDomain: cluster.local
+    podSubnets:
+    - 10.244.0.0/16
+    serviceSubnets:
+    - 10.96.0.0/12
+  token: aaaaaa.aaaaaaaaaaaaaaaa
+  secretboxEncryptionSecret: UExBQ0VIT0xERVItTk9ULUEtUkVBTC1TRUNSRVQtMDA=
+  ca:
+    crt: UExBQ0VIT0xERVIgQ0VSVElGSUNBVEU=
+    key: UExBQ0VIT0xERVIgS0VZ
+  aggregatorCA:
+    crt: UExBQ0VIT0xERVIgQ0VSVElGSUNBVEU=
+    key: UExBQ0VIT0xERVIgS0VZ
+  serviceAccount:
+    key: UExBQ0VIT0xERVIgS0VZ
+  apiServer:
+    image: registry.k8s.io/kube-apiserver:v1.31.2
+    certSANs:
+    - 192.168.1.111
+    disablePodSecurityPolicy: true
+    admissionControl:
+    - name: PodSecurity
+      configuration:
+        apiVersion: pod-security.admission.config.k8s.io/v1alpha1
+        defaults:
+          audit: restricted
+          audit-version: latest
+          enforce: baseline
+          enforce-version: latest
+          warn: restricted
+          warn-version: latest
+        exemptions:
+          namespaces:
+          - kube-system
+          runtimeClasses: []
+          usernames: []
+        kind: PodSecurityConfiguration
+    auditPolicy:
+      apiVersion: audit.k8s.io/v1
+      kind: Policy
+      rules:
+      - level: Metadata
+  controllerManager:
+    image: registry.k8s.io/kube-controller-manager:v1.31.2
+  proxy:
+    image: registry.k8s.io/kube-proxy:v1.31.2
+  scheduler:
+    image: registry.k8s.io/kube-scheduler:v1.31.2
+  discovery:
+    enabled: true
+    registries:
+      kubernetes:
+        disabled: true
+      service: {}
+  etcd:
+    ca:
+      crt: UExBQ0VIT0xERVIgQ0VSVElGSUNBVEU=
+      key: UExBQ0VIT0xERVIgS0VZ
+  extraManifests: []
+  inlineManifests: []

@@ -1,0 +1,13 @@
+.terraform
+*.tfstate
+*.tfstate.backup
+./seed*
+.terraform.tfstate.lock.info
+tests/output/*
+*.tfvars
+*.tfplan
+*kubeconfig*
+*talosconfig*
+*kubectl_config*
+*talosctl_config*
+client_configs/

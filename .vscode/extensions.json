@@ -1,0 +1,8 @@
+{
+	"recommendations": [
+		"openai.chatgpt",
+		"hashicorp.terraform",
+		"ms-kubernetes-tools.vscode-kubernetes-tools",
+		"redhat.vscode-yaml"
+	]
+}

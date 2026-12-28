@@ -1,0 +1,24 @@
+service:
+  type: LoadBalancer
+  spec:
+    loadBalancerIP: ${load_balancer_ip}
+
+providers:
+  kubernetesGateway:
+    enabled: true
+
+ingressRoute:
+  dashboard:
+    enabled: true
+    matchRule: Host(`traefik-web.lan`)
+    entryPoints:
+      - web
+
+gateway:
+  listeners:
+    web:
+      namespacePolicy:
+        from: All
+
+api:
+  dashboard: true
